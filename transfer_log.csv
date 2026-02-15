@@ -1,0 +1,10 @@
+Timestamp,Event,Filename,Size (KB),Client IP,Status,Details
+2026-02-15 07:52:13,AUTHENTICATION,-,-,"('127.0.0.1', 37872)",AUTH_FAILED,Wrong password
+2026-02-15 07:52:19,AUTHENTICATION,-,-,"('127.0.0.1', 59218)",AUTH_FAILED,Wrong password
+2026-02-15 07:55:53,AUTHENTICATION,-,-,"('127.0.0.1', 49408)",AUTH_FAILED,Wrong password
+2026-02-15 07:56:19,AUTHENTICATION,-,-,"('127.0.0.1', 60202)",AUTH_FAILED,Wrong password
+2026-02-15 08:00:18,AUTHENTICATION,-,-,"('127.0.0.1', 34054)",AUTH_SUCCESS,Password verified
+2026-02-15 08:10:21,AUTHENTICATION,-,-,"('127.0.0.1', 60562)",AUTH_SUCCESS,Password verified
+2026-02-15 08:13:01,AUTHENTICATION,-,-,"('127.0.0.1', 60852)",AUTH_SUCCESS,Password verified
+2026-02-15 08:15:53,AUTHENTICATION,-,-,"('127.0.0.1', 39822)",AUTH_SUCCESS,Password verified
+2026-02-15 08:16:12,ERROR,-,-,"('127.0.0.1', 39822)",FAILED,File receive error: 'utf-8' codec can't decode byte 0xf7 in position 26: invalid start byte
