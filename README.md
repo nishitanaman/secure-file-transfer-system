@@ -51,6 +51,13 @@ This system demonstrates how companies like DRDO, banks, and corporate networks 
 - Type hints for better code quality
 - Professional logging system
 
+
+### 7️⃣ **Web Dashboard (New)**
+- Browser-based login using existing server credentials
+- Multi-file upload from desktop browser
+- Session-based login and upload workflow
+- Live transfer stats + recent file table
+
 ---
 
 ## 🏗️ Project Structure
@@ -59,9 +66,11 @@ This system demonstrates how companies like DRDO, banks, and corporate networks 
 secure-file-transfer-system/
 ├── server.py              # Main server application
 ├── client.py              # Main client application
+├── web_app.py             # Browser dashboard + uploads
 ├── auth.py                # Authentication module
 ├── crypto_utils.py        # Encryption/decryption utilities
 ├── logger_utils.py        # Logging and transfer tracking
+├── static/styles.css      # Web UI styling
 ├── received_files/        # Server saves files here
 ├── transfer_log.csv       # Transfer history (auto-created)
 ├── server_credentials.bin # Password hash (auto-created)
@@ -94,6 +103,38 @@ python3 server.py
 ```bash
 python3 client.py
 ```
+
+### Step 3: Run the Web Dashboard (Optional)
+```bash
+python3 web_app.py
+```
+Open: `http://127.0.0.1:8000`
+
+---
+
+
+### Quick Local Website-Style Test (2 Terminals)
+Use this exact flow if you just want to verify everything quickly:
+
+**Terminal 1 (Server):**
+```bash
+python3 server.py
+```
+- When asked for password on first run, set: `test123`
+- Server runs on port `5000`
+- Keep this terminal open
+
+**Terminal 2 (Client):**
+```bash
+python3 client.py
+```
+- Server IP: use the IP shown by your environment (or `127.0.0.1` for same machine)
+- Server Port: `5000`
+- Password: `test123`
+- File to send: `test.txt`
+- Then type `done`
+
+If authentication and password match, file transfer will complete successfully.
 
 ---
 
@@ -184,6 +225,12 @@ Timestamp,Event,Filename,Size (KB),Client IP,Status,Details
 - `TransferLogger.log_transfer()` - Log file transfer
 - `TransferLogger.log_authentication()` - Log auth events
 - `TransferLogger.log_error()` - Log errors
+
+**web_app.py** - Web Frontend
+- `/login` route authenticates using `server_credentials.bin`
+- `/dashboard` route supports multi-file upload
+- Session/cookie authentication with secure upload handling
+- Reuses `TransferLogger` for consistent audit trails
 
 ---
 
